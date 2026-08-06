@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://gate.maestrosdaia.com">
   <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%2322d3ee'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%2322c55e'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23f5b301'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111013'/%3E%3Crect x='4' y='4' width='24' height='6' fill='%23ff2e63'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23f7f4ee' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <div class="bg-gradient"></div>
@@ -50,7 +50,12 @@
       <p class="subtitle">Suas chaves ficam salvas apenas no seu navegador. Nunca são enviadas para nossos servidores.</p>
 
       <div id="key-inputs" class="key-inputs">
-        <!-- Dynamically populated by api-key-manager.js based on {{AI_SERVICES}} -->
+        <!-- Dynamically populated by api-key-manager.js -->
+      </div>
+
+      <div class="form-group" style="text-align:left;margin-top:6px;">
+        <label for="model-select">Modelo de IA</label>
+        <select id="model-select"></select>
       </div>
 
       <div class="key-actions">
@@ -90,25 +95,169 @@
     </header>
 
     <main class="app-main">
-      <!-- ========================================
-           YOUR APPLICATION CONTENT GOES HERE
-           Replace this section with the actual tool UI.
-           ======================================== -->
-      <div class="placeholder-content">
-        <div class="card">
-          <h2>Bem-vindo, <span id="user-name">Maestro</span>!</h2>
-          <p>Esta ferramenta está pronta para uso. Comece explorando as funcionalidades abaixo.</p>
-        </div>
+      <div class="work-grid">
 
-        <div class="card">
-          <h3>Funcionalidade Principal</h3>
-          <p>Implemente a funcionalidade principal da ferramenta aqui.</p>
-          <div id="main-feature" class="feature-area">
-            <!-- Main feature UI -->
+        <!-- ========== EDITOR ========== -->
+        <section class="editor">
+          <p class="kicker">A pauta</p>
+          <h2>Monte seu mídia kit</h2>
+
+          <div class="field">
+            <label for="in-nome">Seu nome / marca pessoal</label>
+            <input type="text" id="in-nome" placeholder="Ex: Marina Costa" maxlength="60">
           </div>
-        </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="in-handle">@ principal</label>
+              <input type="text" id="in-handle" placeholder="@marinacosta" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="in-cidade">Cidade / região</label>
+              <input type="text" id="in-cidade" placeholder="São Paulo, SP" maxlength="40">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Nicho</label>
+            <div class="chips" id="chips-nicho" data-single="1">
+              <span class="chip active" data-val="Lifestyle" tabindex="0">Lifestyle</span>
+              <span class="chip" data-val="Moda" tabindex="0">Moda</span>
+              <span class="chip" data-val="Beleza" tabindex="0">Beleza</span>
+              <span class="chip" data-val="Fitness &amp; Saúde" tabindex="0">Fitness</span>
+              <span class="chip" data-val="Gastronomia" tabindex="0">Gastronomia</span>
+              <span class="chip" data-val="Viagem" tabindex="0">Viagem</span>
+              <span class="chip" data-val="Tecnologia" tabindex="0">Tech</span>
+              <span class="chip" data-val="Negócios &amp; Empreendedorismo" tabindex="0">Negócios</span>
+              <span class="chip" data-val="Maternidade" tabindex="0">Maternidade</span>
+              <span class="chip" data-val="Games" tabindex="0">Games</span>
+              <span class="chip" data-val="Educação" tabindex="0">Educação</span>
+              <span class="chip" data-val="Finanças" tabindex="0">Finanças</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-sobre">Sobre você — o que faz, seu diferencial <span style="color:var(--accent)">*</span></label>
+            <textarea id="in-sobre" placeholder="Ex: Crio conteúdo de moda acessível e faço reviews honestos. Meu público confia nas minhas indicações e converte muito bem em campanhas de vestuário e beleza."></textarea>
+            <p class="hint">Quanto mais contexto, melhor o texto que a IA escreve. A IA cuida da redação profissional.</p>
+          </div>
+
+          <div class="field">
+            <label>Números (deixe em branco o que não tiver)</label>
+            <div class="grid-2">
+              <input type="text" id="in-ig" placeholder="Instagram: 52k seguidores">
+              <input type="text" id="in-tiktok" placeholder="TikTok: 30k">
+            </div>
+            <div class="grid-2" style="margin-top:12px;">
+              <input type="text" id="in-yt" placeholder="YouTube: 12k inscritos">
+              <input type="text" id="in-eng" placeholder="Engajamento: 4,2%">
+            </div>
+            <input type="text" id="in-alcance" placeholder="Alcance/impressões mensais: 180k" style="margin-top:12px;">
+          </div>
+
+          <div class="field">
+            <label for="in-publico">Seu público (quem te segue)</label>
+            <input type="text" id="in-publico" placeholder="Ex: mulheres 25–34, Sudeste, classe B, interessadas em moda">
+          </div>
+
+          <div class="field">
+            <label for="in-marcas">Marcas / parcerias anteriores</label>
+            <input type="text" id="in-marcas" placeholder="Ex: Natura, Renner, Shopee (separe por vírgula)">
+          </div>
+
+          <div class="field">
+            <label for="in-entregaveis">O que você oferece (opcional — a IA sugere se vazio)</label>
+            <input type="text" id="in-entregaveis" placeholder="Ex: Reels, Stories, post no feed, unboxing">
+          </div>
+
+          <div class="field">
+            <label for="in-precos">Faixa de preço / pacotes (opcional)</label>
+            <input type="text" id="in-precos" placeholder="Ex: Reels R$1.200, combo Reels+Stories R$1.800">
+            <p class="hint">Se deixar vazio, a IA sugere uma tabela-base coerente com seu porte (você edita depois).</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="in-email">E-mail de contato</label>
+              <input type="email" id="in-email" placeholder="voce@email.com">
+            </div>
+            <div class="field">
+              <label for="in-whats">WhatsApp / site</label>
+              <input type="text" id="in-whats" placeholder="(11) 99999-9999">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-foto">Foto de perfil (opcional)</label>
+            <input type="file" id="in-foto" accept="image/*">
+            <p class="hint">A foto fica só no seu navegador. Sem foto, usamos suas iniciais numa capa estilizada.</p>
+          </div>
+
+          <div class="field">
+            <label>Tom do texto</label>
+            <div class="chips" id="chips-tom" data-single="1">
+              <span class="chip active" data-val="Profissional e confiável" tabindex="0">Profissional</span>
+              <span class="chip" data-val="Descolado e próximo" tabindex="0">Descolado</span>
+              <span class="chip" data-val="Premium e sofisticado" tabindex="0">Premium</span>
+              <span class="chip" data-val="Divertido e enérgico" tabindex="0">Divertido</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Cor de destaque da capa</label>
+            <div class="cor-row">
+              <input type="color" id="in-cor" value="#ff2e63">
+              <span class="cor-hex" id="cor-hex">#FF2E63</span>
+            </div>
+            <div class="cor-presets" id="cor-presets">
+              <i data-c="#ff2e63" style="background:#ff2e63" title="Coral"></i>
+              <i data-c="#111013" style="background:#111013" title="Preto"></i>
+              <i data-c="#c9a24b" style="background:#c9a24b" title="Dourado"></i>
+              <i data-c="#2a6df4" style="background:#2a6df4" title="Azul"></i>
+              <i data-c="#12a67a" style="background:#12a67a" title="Verde"></i>
+              <i data-c="#8a3ffc" style="background:#8a3ffc" title="Violeta"></i>
+              <i data-c="#e8590c" style="background:#e8590c" title="Laranja"></i>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button id="btn-generate" class="btn-primary">Gerar mídia kit</button>
+            <button id="btn-regenerate" class="btn-secondary" title="Gerar outra versão">Refazer</button>
+          </div>
+        </section>
+
+        <!-- ========== STAGE ========== -->
+        <section class="stage">
+          <div class="stage-head">
+            <p class="kicker">A capa</p>
+            <span id="run-stamp">Banca · pronta</span>
+          </div>
+          <div class="stage-frame">
+            <div id="preview-scale">
+              <div id="stage-body">
+                <div class="stage-empty">
+                  <h3>Sua matéria de capa aparece aqui</h3>
+                  <p>Preencha a pauta e clique em <strong>Gerar mídia kit</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stage-actions" id="stage-actions">
+            <button id="btn-export" class="btn-primary">Baixar PNG</button>
+            <button id="btn-copy" class="btn-secondary">Copiar texto</button>
+            <button id="btn-save" class="btn-secondary">Salvar</button>
+          </div>
+        </section>
       </div>
-      <!-- ======================================== -->
+
+      <!-- ========== LIBRARY ========== -->
+      <section class="library">
+        <div class="library-head">
+          <h3>Sua banca</h3>
+          <span id="lib-count"></span>
+        </div>
+        <div class="library-grid" id="library-grid"></div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -136,6 +285,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast"></div>
 
   <script src="config.js"></script>
   <script src="kill-switch.js"></script>
